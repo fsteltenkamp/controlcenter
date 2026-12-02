@@ -38,7 +38,7 @@ one — see [logs.md](logs.md).
 
 ```toml
 [ui]
-theme = "dark"                     # dark, dracula, nord, gruvbox — `t` cycles them
+theme = "omarchy"                  # dark, dracula, nord, gruvbox, omarchy — `t` cycles them
 
 [ssh]
 terminal = "auto"                  # auto | inline | a terminal command line
@@ -56,6 +56,11 @@ repos = [
   { name = "pinned", url = "https://example.com/tools.git", ref = "v1.4" },
 ]
 ```
+
+`ui.theme = "omarchy"` takes its colours from the desktop's current
+[Omarchy](https://omarchy.org) theme (`~/.local/state/omarchy/current/theme/colors.toml`) and
+follows it: switch the desktop's theme and controlcenter changes with it within a second.
+It is offered by `t`, and is the default for a new config, only where that file exists.
 
 `ssh.terminal` is explained in [connections.md](connections.md#ssh-sessions).
 

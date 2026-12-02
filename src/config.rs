@@ -334,7 +334,7 @@ impl Default for UiConfig {
 }
 
 fn default_theme() -> String {
-    "dark".to_string()
+    crate::theme::default_name().to_string()
 }
 
 pub fn load_app_config(path: &Path) -> Result<AppConfig> {

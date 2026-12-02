@@ -2493,6 +2493,7 @@ pub struct App {
     /// What quitting would leave running as root, while it asks whether to.
     pub quit_prompt: Option<QuitPrompt>,
     pub theme: Theme,
+    omarchy_watch: theme::OmarchyWatch,
     pub status_msg: Option<(String, bool, Instant)>,
     pub paths: Paths,
     pub app_config: AppConfig,
@@ -2666,6 +2667,7 @@ impl App {
             panic: None,
             quit_prompt: None,
             theme,
+            omarchy_watch: theme::OmarchyWatch::default(),
             status_msg: None,
             paths,
             app_config,
@@ -8797,6 +8799,13 @@ impl App {
     }
 
     fn on_tick(&mut self) {
+        // Omarchy switches themes by rewriting one file; following it is
+        // reading that file, so the program changes colour with the desktop.
+        if self.theme.name == theme::OMARCHY {
+            if let Some(t) = self.omarchy_watch.poll() {
+                self.theme = t;
+            }
+        }
         let dt = self.last_tick.elapsed().as_secs_f64().max(0.5);
         let mut total_rate = 0u64;
         // Polling needs the sessions mutably and recording needs the journal,
